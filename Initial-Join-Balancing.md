@@ -1,7 +1,7 @@
 # Initial Join Balancing
 
 > [!TIP]  
-> **New in v3.0.0** — Load-balance players the moment they connect to the proxy, bypassing the rigid configurations of vanilla Velocity!
+> **New in v4.0.0** — Load-balance players the moment they connect to the proxy, bypassing the rigid configurations of vanilla Velocity!
 
 ---
 
@@ -20,7 +20,7 @@ Velocity always tries the **first server** in the list. If `lobby-1` is online, 
 
 ## ⚡ The VelocityNavigator Solution
 
-VelocityNavigator v3.0.0 intercepts the `PlayerChooseInitialServerEvent` and forcefully applies its routing brain **before** the player's client ever lands on any server.
+VelocityNavigator v4.0.0 intercepts the `PlayerChooseInitialServerEvent` and forcefully applies its routing brain **before** the player's client ever lands on any server.
 
 ```mermaid
 sequenceDiagram
@@ -38,9 +38,13 @@ sequenceDiagram
     L2-->>Player: Successfully Connected!
 ```
 
-- **`least_players` mode**: The first player gets Lobby 1, the second gets Lobby 2, strictly maintaining equilibrium.
+- **`least_players` mode**: The server with the fewest players is selected.
+- **`power_of_two` mode**: Two random candidates are picked; the emptier one wins.
 - **`round_robin` mode**: Players alternate between lobbies in strict rotation.
 - **`random` mode**: Each player gets a random lobby assignment.
+- **`weighted_round_robin` mode**: Servers with higher weight receive proportionally more players.
+- **`least_connections` mode**: Uses EMA of connection rates and load for bursty traffic.
+- **`consistent_hash` mode**: Player UUID deterministically maps to a specific server.
 
 ---
 

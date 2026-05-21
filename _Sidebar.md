@@ -2,17 +2,30 @@
 
 ## Navigation Menu
 
-- 🏠 **[Welcome Home](Home)**
+**Getting Started**
+- 🏠 [Home](Home)
+- 🚀 [Quick Start Guide](Quick-Start-Guide)
 
-**Architecture**
-- ⚖️ **[Initial Join Balancing](Initial-Join-Balancing)**
-- 🔀 **[Routing Algorithms](Routing-Algorithms)**
+**Routing**
+- 🔀 [Routing Algorithms](Routing-Algorithms)
+- 📊 [Algorithm Visualizations](Algorithm-Visualizations)
+- 🗺️ [Contextual Routing Guide](Contextual-Routing-Guide)
+- 🌍 [Database Setup](GeoIP-Database-Setup)
 
-**Deployment**
-- ⚙️ **[Configuration Guide](Configuration-Guide)**
+**Configuration**
+- ⚙️ [Configuration Guide](Configuration-Guide)
+- 📦 [Migration Guide v3 → v4](Migration-Guide-v3-to-v4)
 
-**Extensibility**
-- 🔌 **[Developer API](Developer-API)**
+**Features**
+- ⚡ [Initial Join Balancing](Initial-Join-Balancing)
+
+**Operations**
+- 📋 [Operations Runbook](Operations-Runbook)
+- 🔧 [Troubleshooting Guide](Troubleshooting-Guide)
+- ❓ [FAQ](FAQ)
+
+**Developer**
+- 🔌 [Developer API](Developer-API)
 
 ---
 *Maintained by DemonZ Development*

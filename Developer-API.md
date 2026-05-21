@@ -12,7 +12,7 @@ Add VelocityNavigator as a Maven compilation dependency in your core `pom.xml`:
 <dependency>
     <groupId>com.demonz</groupId>
     <artifactId>VelocityNavigator</artifactId>
-    <version>3.0.0</version>
+    <version>4.0.0</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -62,7 +62,56 @@ api.previewRoute(player).thenAccept(decision -> {
 });
 ```
 
-### Advanced: Party Intercept Pipeline
+### `inspectServer(String serverName)` — v4
+
+Inspect a server's current health status without routing any players. Returns the server's online/offline state, player count, cache information, and health check metadata:
+
+```java
+api.inspectServer("lobby-1").thenAccept(status -> {
+    logger.info("Server: {} | Online: {} | Players: {} | Cached: {}",
+            status.serverName(),
+            status.online(),
+            status.playersConnected(),
+            status.cached());
+});
+```
+
+This method triggers a fresh health check ping if the cache is stale, and returns a `ServerHealthService.ServerStatus` record.
+
+### `getRoutingDistribution()` — v4
+
+Get per-server connection counts over the last 60 seconds:
+
+```java
+Map<String, Long> distribution = api.getRoutingDistribution();
+for (Map.Entry<String, Long> entry : distribution.entrySet()) {
+    logger.info(entry.getKey() + ": " + entry.getValue() + " connections");
+}
+```
+
+### `getHealthCheckLatencies()` — v4
+
+> ⚠️ **Placeholder** — This method currently returns an empty map. Latency tracking is planned for a future release.
+
+```java
+Map<String, Long> latencies = api.getHealthCheckLatencies();
+// Currently returns Map.of() — not yet implemented
+```
+
+### `getCircuitBreakerStatuses()` — v4
+
+Get the current circuit breaker state for each server:
+
+```java
+Map<String, CircuitBreaker.State> breakers = api.getCircuitBreakerStatuses();
+for (Map.Entry<String, CircuitBreaker.State> entry : breakers.entrySet()) {
+    logger.info(entry.getKey() + ": " + entry.getValue());  // CLOSED, OPEN, or HALF_OPEN
+}
+```
+
+---
+
+## Advanced: Party Intercept Pipeline
 
 Route an entire party cache to the *exact same physical backend instance* using VelocityNavigator's context intelligence:
 
