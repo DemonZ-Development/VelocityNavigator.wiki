@@ -135,18 +135,18 @@ max_retries = 2
 | `default_lobbies` | LobbyEntry[] | `["lobby-1", "lobby-2"]` | See below | The pool of lobby servers. |
 | `max_retries` | int | `2` | `0`–`10` | Number of retry attempts on connection failure. **New in v4.** |
 | `use_menu_for_lobby` | boolean | `false` | - | Show the configured Java selector instead of immediately routing. Legacy `use_chat_menu_for_lobby` remains accepted. |
-| `routing.java_menu.type` | string | `"inventory"` | `inventory`, `chat` | Java selector presentation. Inventory mode requires the backend bridge. |
+| `routing.java_menu.type` | string | `"auto"` | `auto`, `dialog`, `inventory`, `chat` | Java selector presentation. `auto` and `dialog` prefer native dialogs; `inventory` requires the backend bridge. |
 | `routing.java_menu.fallback_to_chat` | boolean | `true` | - | Show the clickable chat selector if the current backend does not have the bridge installed. |
 | Menu selection token lifetime | int | `60` seconds | Internal safety limit for one-time inventory selections; it is not currently a user-configurable TOML setting. |
 
 Chat selector header, entry, and tooltip text now live under `[menus.chat]` in `messages.toml`. Inventory title, item name, and lore live under `[menus.inventory]`; Bedrock form text lives under `[menus.bedrock]`.
 
-### Java inventory selector setup
+### Java selector setup
 
-1. Put `VelocityNavigator-4.5.0.jar` in the Velocity proxy's `plugins/` directory.
+1. Put `VelocityNavigator-4.6.0.jar` in the Velocity proxy's `plugins/` directory.
 2. Put the same JAR in every backend Paper/Spigot server's `plugins/` directory.
 3. Set `routing.use_menu_for_lobby = true`.
-4. Set `routing.java_menu.type = "inventory"` and run `/vn reload`.
+4. Set `routing.java_menu.type = "auto"` (or `"dialog"` / `"inventory"`) and run `/vn reload`.
 
 Velocity remains responsible for routing validation. The backend bridge only renders the inventory; every click carries a one-time token that expires after 60 seconds (hardcoded, clamped to 5–3600).
 
@@ -154,10 +154,14 @@ Use `/vn bridge status` after a player has joined each backend to confirm its br
 
 ## `gui.toml`
 
-VelocityNavigator 4.5.0 uses `config_version = 2` for this menu-only file. The main `navigator.toml` schema is version 9.
+VelocityNavigator 4.6.0 uses `config_version = 3` for this menu-only file. The main `navigator.toml` schema is version 9.
 
 ```toml
-config_version = 2
+config_version = 3
+
+[java_ui]
+party = "auto"
+authentication = "auto"
 
 [layout]
 rows = 6
@@ -208,6 +212,10 @@ title = "Server Selector"
 content = "Select a destination server to connect:"
 button_format = "{display_name}\n§7{players}/{max_players}"
 ```
+
+`[java_ui]` configures Java UI modes for party management and authentication:
+- `party`: `auto`, `dialog`, `inventory` (also `chest`), or `chat`.
+- `authentication`: `auto`, `dialog`, `sign`, or `command`.
 
 `layout.rows` is customizable from `2` to `6`. Java chest menus always use nine columns, so this produces 18–54 total slots. The bottom row is reserved for controls by default, leaving `(rows - 1) × 9` automatic server slots per page; a six-row menu therefore displays 45 servers before adding another page. `refresh_seconds = 0` disables automatic refresh; otherwise the proxy re-evaluates availability while the GUI remains open. Offline configured candidates use `unavailable_material`, localized unavailable lore, and cannot be clicked.
 
@@ -467,7 +475,7 @@ cache_seconds = 60
 
 ## `[update_checker]`
 
-Controls Modrinth update checks. The checker runs after startup, repeats at the configured interval, and can be triggered manually with `/vn updatecheck`.
+Controls DemonZ and Modrinth update checks. The checker runs after startup, repeats at the configured interval, and can be triggered manually with `/vn updatecheck`.
 
 ```toml
 [update_checker]
@@ -626,7 +634,7 @@ Keep the listener on loopback when possible. The browser address may be your pro
 ## Full Example Config
 
 ```toml
-# VelocityNavigator v4.5.0 Configuration
+# VelocityNavigator v4.6.0 Configuration
 # https://github.com/DemonZ-Development/VelocityNavigator/wiki
 
 notify_on_startup = true

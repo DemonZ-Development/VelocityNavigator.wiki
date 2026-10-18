@@ -99,7 +99,7 @@ It does **not** work with BungeeCord, Waterfall, or other proxy software.
 ### What's the difference between `least_players` and `least_connections`?
 
 - **`least_players`**: looks at the current player count and picks the server with the fewest players. Simple and accurate for steady-state traffic.
-- **`least_connections`**: uses an Exponential Moving Average (EMA) of connection rates and load over time. Better at handling **bursty** traffic where many players join simultaneously.
+- **`least_connections`**: combines an Exponential Moving Average (EMA) of player counts with recent connection rates. Better at handling **bursty** traffic where many players join simultaneously.
 
 For most networks, `least_players` or `power_of_two` is sufficient. Use `least_connections` if you experience traffic spikes.
 
@@ -167,7 +167,7 @@ In v4.1.0, the update checker features a **periodic scheduled task** with expone
 2. A **recurring scheduled check**: repeats at the configured `check_interval` (minimum 30 minutes).
 3. A **manual check command**: `/vn updatecheck`.
 4. An **admin join notification**: when a player with `velocitynavigator.admin` permission joins, if an update is available, they receive a chat message.
-5. **HTTP 429 backoff**: if Modrinth returns rate-limit errors, the checker backs off exponentially up to 4 hours.
+5. **HTTP 429 backoff**: if DemonZ or Modrinth returns rate-limit errors, the checker backs off exponentially up to 4 hours.
 
 To suppress the startup notification, set `notify_on_startup = false`. To suppress the admin join notification, set `notify_admins_on_join = false`.
 
@@ -217,7 +217,7 @@ Redis Cluster discovery and Sentinel failover are not implemented. Point every p
 
 Velocity owns routing but cannot open Bukkit inventories. The same universal JAR runs as a lightweight Paper/Spigot bridge that only renders the menu and returns clicks. Startup logs identify `VELOCITY PROXY mode` or `BACKEND GUI BRIDGE mode`. Use `/vn bridge status` after a player joins each backend. Without a detected bridge, `fallback_to_chat = true` safely shows the clickable chat selector.
 
-The bridge is built against the Spigot API 1.16.5 baseline and uses no version-specific NMS. Java 17+ is required on backends; the proxy must use the Java version required by its Velocity release.
+The bridge supports Paper, Spigot, and Folia 1.16.5 through 26.3+ with no version-specific NMS required. Java 17+ is required on backends; the proxy must use the Java version required by its Velocity release.
 
 ---
 
